@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina - Minimal Product Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+ 
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-extrabold text-2xl tracking-tighter text-indigo-600">Lumina.</div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+                <a href="#features" class="hover:text-indigo-600 transition-colors">Features</a>
+                <a href="#metrics" class="hover:text-indigo-600 transition-colors">Metrics</a>
+            </div>
+            <a href="#features" class="bg-gray-900 text-white px-5 py-2.5 rounded-full text-sm font-medium btn-hover-effect">Get Started</a>
+        </div>
+    </nav>
+ 
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 font-semibold text-xs mb-6 uppercase tracking-widest">
+                Now in Public Beta
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-8 text-gray-900 leading-tight">
+                Simplify your work.<br><span class="text-indigo-600">Amplify your impact.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Lumina is a minimal, focused workspace designed to help creative professionals manage tasks without the clutter. Inspired by simplicity.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#features" class="bg-indigo-600 text-white px-8 py-4 rounded-full font-semibold btn-hover-effect w-full sm:w-auto text-center">
+                    Explore Features
+                </a>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Features Section -->
+    <section id="features" class="py-24 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Everything you need. Nothing you don't.</h2>
+                <p class="text-gray-500">A streamlined approach to productivity.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="card-lift p-10 rounded-3xl text-center">
+                    <div class="text-4xl mb-6">⚡</div>
+                    <h3 class="text-xl font-semibold mb-3">Lightning Fast</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Built on modern architecture to ensure your workflow is never interrupted. Actions happen instantly.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="card-lift p-10 rounded-3xl text-center">
+                    <div class="text-4xl mb-6">✦</div>
+                    <h3 class="text-xl font-semibold mb-3">Minimal Design</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">A distraction-free interface that puts your content and tasks front and center. Pure whitespace.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="card-lift p-10 rounded-3xl text-center">
+                    <div class="text-4xl mb-6">🔒</div>
+                    <h3 class="text-xl font-semibold mb-3">Secure by Default</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Enterprise-grade encryption keeps your creative assets and personal data completely private.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Interactive Data Section -->
+    <section id="metrics" class="py-24 px-6 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="mb-4">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 font-semibold text-xs uppercase tracking-widest mb-4">Live Metrics</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">The Lumina Effect</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">See how much time our average user reclaims per week after switching from complex project management tools to our streamlined interface.</p>
+            </div>
+ 
+            <!-- Stat Pills -->
+            <div class="flex flex-wrap justify-center gap-6 mb-10">
+                <div class="stat-pill">
+                    <span class="stat-number" id="statPeak">15</span>
+                    <span class="stat-label">hrs saved / week (peak)</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">weeks to full benefit</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-number">92%</span>
+                    <span class="stat-label">user retention rate</span>
+                </div>
+            </div>
+ 
+            <!-- Chart Wrapper Card -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title-group">
+                        <div class="chart-dot"></div>
+                        <span class="chart-label" id="chartRoleLabel">Designers</span>
+                    </div>
+                    <div class="chart-badge">↑ 650% over 6 weeks</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="productivityChart"></canvas>
+                </div>
+            </div>
+ 
+            <!-- Toggle Buttons -->
+            <div class="mt-8 flex justify-center gap-3">
+                <button id="btn-designer" onclick="updateChartData('designer')" class="chart-toggle-btn active-toggle">
+                    <span class="toggle-dot bg-indigo-500"></span> Designer Data
+                </button>
+                <button id="btn-developer" onclick="updateChartData('developer')" class="chart-toggle-btn inactive-toggle">
+                    <span class="toggle-dot bg-gray-400"></span> Developer Data
+                </button>
+            </div>
+        </div>
+    </section>
+ 
+    <script src="script.js"></script>
+</body>
+</html>
+ 
